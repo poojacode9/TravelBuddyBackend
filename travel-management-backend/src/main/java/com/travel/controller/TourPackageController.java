@@ -4,6 +4,7 @@ import java.security.Principal;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.travel.dto.TourPackageDTO;
@@ -22,15 +23,18 @@ public class TourPackageController {
         this.tourPackageService = tourPackageService;
     }
 
+    @PreAuthorize("hasRole('GUIDE')")
     @PostMapping
     public ResponseEntity<TourPackageDTO> createPackage(
             @Valid @RequestBody TourPackageDTO tourPackageDTO,
             Principal principal) {
 
         return ResponseEntity.ok(
-                tourPackageService.createPackage(
-                        tourPackageDTO,
-                        principal.getName()));
+            tourPackageService.createPackage(
+                tourPackageDTO,
+                principal.getName()
+            )
+        );
     }
 
     @GetMapping
@@ -56,23 +60,44 @@ public class TourPackageController {
     
     
     
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/pending")
     public ResponseEntity<List<TourPackageDTO>> getPendingPackages() {
-        return ResponseEntity.ok(tourPackageService.getPendingPackages());
+
+        return ResponseEntity.ok(
+            tourPackageService.getPendingPackages()
+        );
     }
+    
+    
 
     @GetMapping("/guide/{guideId}")
     public ResponseEntity<List<TourPackageDTO>> getGuidePackages(@PathVariable Long guideId) {
         return ResponseEntity.ok(tourPackageService.getPackagesByGuide(guideId));
     }
 
+    
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}/approve")
-    public ResponseEntity<TourPackageDTO> approvePackage(@PathVariable Long id) {
-        return ResponseEntity.ok(tourPackageService.approvePackage(id));
-    }
+    public ResponseEntity<TourPackageDTO> approvePackage(
+            @PathVariable Long id) {
 
-    @PutMapping("/{id}/reject")
-    public ResponseEntity<TourPackageDTO> rejectPackage(@PathVariable Long id) {
-        return ResponseEntity.ok(tourPackageService.rejectPackage(id));
+        return ResponseEntity.ok(
+            tourPackageService.approvePackage(id)
+        );
     }
+    
+    
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping("/{id}/reject")
+    public ResponseEntity<TourPackageDTO> rejectPackage(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+            tourPackageService.rejectPackage(id)
+        );
+    }
+    
+    
 }
