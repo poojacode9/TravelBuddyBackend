@@ -1,1 +1,19 @@
-/.metadata/
+# Eclipse / STS
+.metadata/
+.settings/
+.classpath
+.project
+
+# Maven
+target/
+
+# Node / React
+node_modules/
+dist/
+
+# Uploaded files
+uploads/
+
+# Environment files
+.env
+.env.*

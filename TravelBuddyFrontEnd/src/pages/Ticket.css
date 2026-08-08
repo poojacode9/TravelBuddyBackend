@@ -1,0 +1,305 @@
+/* ================================
+   TICKET PAGE
+================================ */
+
+.ticket-page {
+    min-height: calc(100vh - 120px);
+
+    background: #f1f5f9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px 20px 45px;
+
+    box-sizing: border-box;
+}
+
+
+/* ================================
+   TICKET CARD
+================================ */
+
+.ticket-card {
+    width: 510px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    border: 1px dashed #1473f9;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.12);
+
+    box-sizing: border-box;
+}
+
+
+/* ================================
+   BLUE HEADER
+================================ */
+
+.ticket-header {
+    height: 54px;
+
+    background: #1473f9;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 0 20px;
+
+    box-sizing: border-box;
+}
+
+
+.ticket-header h2 {
+    margin: 0;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+
+/* ================================
+   CONFIRMED BADGE
+================================ */
+
+.ticket-status {
+    background: #16a765;
+
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+}
+
+
+/* ================================
+   DETAILS
+================================ */
+
+.ticket-details {
+    padding: 22px 20px 20px;
+}
+
+
+/* ================================
+   EACH ROW
+================================ */
+
+.ticket-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    min-height: 36px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.ticket-row:last-of-type {
+    border-bottom: none;
+}
+
+
+/* ================================
+   LABEL
+================================ */
+
+.ticket-label {
+    color: #64748b;
+
+    font-size: 13px;
+
+    font-weight: 400;
+}
+
+
+/* ================================
+   VALUE
+================================ */
+
+.ticket-value {
+    color: #111827;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-align: right;
+
+    max-width: 65%;
+
+    word-break: break-word;
+}
+
+
+/* ================================
+   AMOUNT
+================================ */
+
+.ticket-value.amount {
+    font-size: 14px;
+
+    color: #111827;
+}
+
+
+/* ================================
+   PRINT BUTTON
+================================ */
+
+.print-ticket-btn {
+    width: 100%;
+
+    height: 32px;
+
+    margin-top: 18px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #1473f9;
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.print-ticket-btn:hover {
+    background: #0964e5;
+}
+
+
+/* ================================
+   LOADING
+================================ */
+
+.ticket-loading {
+    min-height: calc(100vh - 120px);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: #f1f5f9;
+}
+
+
+.ticket-loading h2 {
+    color: #1473f9;
+
+    font-size: 20px;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+
+    .ticket-page {
+        padding: 20px 12px 35px;
+
+        align-items: flex-start;
+    }
+
+    .ticket-card {
+        width: 100%;
+
+        margin-top: 20px;
+    }
+
+    .ticket-header {
+        padding: 0 15px;
+    }
+
+    .ticket-header h2 {
+        font-size: 14px;
+    }
+
+    .ticket-status {
+        font-size: 9px;
+
+        padding: 5px 9px;
+    }
+
+    .ticket-details {
+        padding: 15px;
+    }
+
+    .ticket-row {
+        min-height: 40px;
+    }
+
+    .ticket-label,
+    .ticket-value {
+        font-size: 11px;
+    }
+
+    .ticket-value {
+        max-width: 60%;
+    }
+}
+
+
+/* ================================
+   PRINT
+================================ */
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .ticket-page {
+        min-height: auto;
+
+        padding: 0;
+
+        background: white;
+    }
+
+    .ticket-card {
+        width: 510px;
+
+        box-shadow: none;
+
+        border: 1px dashed #1473f9;
+    }
+
+    .print-ticket-btn {
+        display: none;
+    }
+}

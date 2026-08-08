@@ -1,0 +1,26 @@
+package com.travel.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class UpdateProfileDTO {
+
+    @NotBlank(message = "Name is required")
+    private String name;
+
+    @Email(message = "Enter a valid email")
+    private String email;
+
+    @Pattern(
+        regexp = "^[0-9]{10}$",
+        message = "Phone must be 10 digits"
+    )
+    private String phone;
+}

@@ -1,8 +1,8 @@
 package com.travel.service;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import com.travel.dto.TourPackageDTO;
@@ -17,13 +17,16 @@ public class TourPackageServiceImpl implements TourPackageService {
 
     private final TourPackageRepository tourPackageRepository;
     private final UserRepository userRepository;
-
+    private final ModelMapper modelMapper;
+    
     public TourPackageServiceImpl(
             TourPackageRepository tourPackageRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            ModelMapper modelMapper) {
 
         this.tourPackageRepository = tourPackageRepository;
         this.userRepository = userRepository;
+        this.modelMapper = modelMapper;
     }
 
     @Override
@@ -32,18 +35,7 @@ public class TourPackageServiceImpl implements TourPackageService {
         User guide = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Guide not found"));
 
-        TourPackage tourPackage = new TourPackage();
-
-        tourPackage.setPackageName(dto.getPackageName());
-        tourPackage.setDestination(dto.getDestination());
-        tourPackage.setDescription(dto.getDescription());
-        tourPackage.setDuration(dto.getDuration());
-        tourPackage.setPrice(dto.getPrice());
-        tourPackage.setHotelName(dto.getHotelName());
-        tourPackage.setTransportType(dto.getTransportType());
-        tourPackage.setActivities(dto.getActivities());
-        tourPackage.setAvailableSeats(dto.getAvailableSeats());
-        tourPackage.setImageUrl(dto.getImageUrl());
+        TourPackage tourPackage = modelMapper.map(dto, TourPackage.class);
 
         // Automatically assign the logged-in guide
         tourPackage.setGuide(guide);
@@ -61,10 +53,11 @@ public class TourPackageServiceImpl implements TourPackageService {
     @Override
     public List<TourPackageDTO> getAllPackages() {
 
-        return tourPackageRepository.findAll()
+        return tourPackageRepository
+                .findByStatus(PackageStatus.APPROVED)
                 .stream()
                 .map(this::mapToDTO)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     @Override
@@ -82,16 +75,7 @@ public class TourPackageServiceImpl implements TourPackageService {
         TourPackage tourPackage = tourPackageRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Package not found"));
 
-        tourPackage.setPackageName(tourPackageDTO.getPackageName());
-        tourPackage.setDestination(tourPackageDTO.getDestination());
-        tourPackage.setDescription(tourPackageDTO.getDescription());
-        tourPackage.setDuration(tourPackageDTO.getDuration());
-        tourPackage.setPrice(tourPackageDTO.getPrice());
-        tourPackage.setHotelName(tourPackageDTO.getHotelName());
-        tourPackage.setTransportType(tourPackageDTO.getTransportType());
-        tourPackage.setActivities(tourPackageDTO.getActivities());
-        tourPackage.setAvailableSeats(tourPackageDTO.getAvailableSeats());
-        tourPackage.setImageUrl(tourPackageDTO.getImageUrl());
+        modelMapper.map(tourPackageDTO, tourPackage);
 
         TourPackage updatedPackage = tourPackageRepository.save(tourPackage);
 
@@ -110,21 +94,7 @@ public class TourPackageServiceImpl implements TourPackageService {
     }
 
     private TourPackageDTO mapToDTO(TourPackage tourPackage) {
-
-        return new TourPackageDTO(
-                tourPackage.getId(),
-                tourPackage.getPackageName(),
-                tourPackage.getDestination(),
-                tourPackage.getDescription(),
-                tourPackage.getDuration(),
-                tourPackage.getPrice(),
-                tourPackage.getHotelName(),
-                tourPackage.getTransportType(),
-                tourPackage.getActivities(),
-                tourPackage.getAvailableSeats(),
-                tourPackage.getImageUrl(),
-                tourPackage.getStatus()
-        );
+        return modelMapper.map(tourPackage, TourPackageDTO.class);
     }
     
     @Override
@@ -170,6 +140,16 @@ public class TourPackageServiceImpl implements TourPackageService {
     public List<TourPackageDTO> getPackagesByGuide(Long guideId) {
 
         return tourPackageRepository.findByGuideId(guideId)
+                .stream()
+                .map(this::mapToDTO)
+                .toList();
+    }
+    
+    @Override
+    public List<TourPackageDTO> searchPackages(String destination) {
+
+        return tourPackageRepository
+                .findByDestinationContainingIgnoreCase(destination)
                 .stream()
                 .map(this::mapToDTO)
                 .toList();

@@ -3,6 +3,7 @@ package com.travel.service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import com.travel.dto.ReviewDTO;
@@ -19,14 +20,18 @@ public class ReviewServiceImpl implements ReviewService {
     private final ReviewRepository reviewRepository;
     private final UserRepository userRepository;
     private final TourPackageRepository tourPackageRepository;
-
+    private final ModelMapper modelMapper;
+    
     public ReviewServiceImpl(ReviewRepository reviewRepository,
-                             UserRepository userRepository,
-                             TourPackageRepository tourPackageRepository) {
-        this.reviewRepository = reviewRepository;
-        this.userRepository = userRepository;
-        this.tourPackageRepository = tourPackageRepository;
-    }
+            UserRepository userRepository,
+            TourPackageRepository tourPackageRepository,
+            ModelMapper modelMapper) {
+
+		this.reviewRepository = reviewRepository;
+		this.userRepository = userRepository;
+		this.tourPackageRepository = tourPackageRepository;
+		this.modelMapper = modelMapper;
+		}
 
     @Override
     public ReviewDTO createReview(ReviewDTO reviewDTO) {
@@ -44,9 +49,7 @@ public class ReviewServiceImpl implements ReviewService {
         TourPackage tourPackage = tourPackageRepository.findById(reviewDTO.getPackageId())
                 .orElseThrow(() -> new RuntimeException("Package not found"));
 
-        Review review = new Review();
-        review.setRating(reviewDTO.getRating());
-        review.setComment(reviewDTO.getComment());
+        Review review = modelMapper.map(reviewDTO, Review.class);
         review.setUser(user);
         review.setTourPackage(tourPackage);
 
@@ -82,8 +85,7 @@ public class ReviewServiceImpl implements ReviewService {
         TourPackage tourPackage = tourPackageRepository.findById(reviewDTO.getPackageId())
                 .orElseThrow(() -> new RuntimeException("Package not found"));
 
-        review.setRating(reviewDTO.getRating());
-        review.setComment(reviewDTO.getComment());
+        modelMapper.map(reviewDTO, review);
         review.setUser(user);
         review.setTourPackage(tourPackage);
 
@@ -108,12 +110,12 @@ public class ReviewServiceImpl implements ReviewService {
 
     private ReviewDTO mapToDTO(Review review) {
 
-        return new ReviewDTO(
-                review.getId(),
-                review.getRating(),
-                review.getComment(),
-                review.getUser().getId(),
-                review.getTourPackage().getId());
+        ReviewDTO dto = modelMapper.map(review, ReviewDTO.class);
+
+        dto.setUserId(review.getUser().getId());
+        dto.setPackageId(review.getTourPackage().getId());
+
+        return dto;
     }
     
     @Override
