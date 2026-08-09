@@ -10,20 +10,21 @@ import com.travel.dto.LoginResponseDTO;
 import com.travel.dto.UpdateProfileDTO;
 import com.travel.dto.UserDTO;
 import com.travel.dto.UserResponseDTO;
+import com.travel.service.BookingService;
 import com.travel.service.UserService;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/users")
 @CrossOrigin(origins = "*")
 public class UserController {
 
     private final UserService userService;
 
-    public UserController(UserService userService) {
-        this.userService = userService;
-    }
+
 
     // Create User
     @PostMapping

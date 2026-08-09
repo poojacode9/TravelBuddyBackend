@@ -9,18 +9,19 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.travel.service.BookingService;
 import com.travel.service.FileStorageService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/images")
 @CrossOrigin(origins = "*")
+
 public class ImageController {
 
     private final FileStorageService fileStorageService;
-
-    public ImageController(FileStorageService fileStorageService) {
-        this.fileStorageService = fileStorageService;
-    }
     
     @PreAuthorize("hasRole('GUIDE')")
     @PostMapping("/upload")

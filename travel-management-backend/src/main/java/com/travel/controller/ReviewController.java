@@ -6,20 +6,19 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.travel.dto.ReviewDTO;
+import com.travel.service.BookingService;
 import com.travel.service.ReviewService;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/reviews")
 @CrossOrigin(origins = "*")
 public class ReviewController {
 
     private final ReviewService reviewService;
-
-    public ReviewController(ReviewService reviewService) {
-        this.reviewService = reviewService;
-    }
 
     @PostMapping
     public ResponseEntity<ReviewDTO> createReview( @Valid @RequestBody ReviewDTO reviewDTO) {

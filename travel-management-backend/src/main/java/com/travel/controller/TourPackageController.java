@@ -8,20 +8,21 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.travel.dto.TourPackageDTO;
+import com.travel.service.BookingService;
 import com.travel.service.TourPackageService;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/packages")
 @CrossOrigin(origins = "*")
 public class TourPackageController {
 
     private final TourPackageService tourPackageService;
 
-    public TourPackageController(TourPackageService tourPackageService) {
-        this.tourPackageService = tourPackageService;
-    }
+   
 
     @PreAuthorize("hasRole('GUIDE')")
     @PostMapping

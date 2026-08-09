@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import lombok.RequiredArgsConstructor;
 import com.travel.dto.BookingDTO;
 import com.travel.dto.TicketDTO;
 import com.travel.dto.payment.BookingPaymentResponseDTO;
@@ -15,13 +15,10 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/bookings")
 @CrossOrigin(origins = "*")
+@RequiredArgsConstructor
 public class BookingController {
 
     private final BookingService bookingService;
-
-    public BookingController(BookingService bookingService) {
-        this.bookingService = bookingService;
-    }
 
     @PostMapping
     public ResponseEntity<BookingPaymentResponseDTO> createBooking(
