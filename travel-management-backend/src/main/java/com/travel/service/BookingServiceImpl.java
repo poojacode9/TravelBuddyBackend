@@ -17,30 +17,30 @@ import com.travel.enums.BookingStatus;
 import com.travel.repository.BookingRepository;
 import com.travel.repository.TourPackageRepository;
 import com.travel.repository.UserRepository;
-
+import org.springframework.web.client.RestClient;
 import jakarta.transaction.Transactional;
 
-import org.springframework.web.client.RestTemplate;
+
 @Service
 public class BookingServiceImpl implements BookingService {
 
     private final BookingRepository bookingRepository;
     private final UserRepository userRepository;
     private final TourPackageRepository tourPackageRepository;
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
     private final ModelMapper modelMapper;
 
     public BookingServiceImpl(
             BookingRepository bookingRepository,
             UserRepository userRepository,
             TourPackageRepository tourPackageRepository,
-            RestTemplate restTemplate,
+            RestClient restClient,
             ModelMapper modelMapper) {
 
         this.bookingRepository = bookingRepository;
         this.userRepository = userRepository;
         this.tourPackageRepository = tourPackageRepository;
-        this.restTemplate = restTemplate;
+        this.restClient = restClient;
         this.modelMapper = modelMapper;
     }
     @Override
@@ -72,10 +72,11 @@ public class BookingServiceImpl implements BookingService {
                         savedBooking.getTotalAmount());
 
         CreateOrderResponseDTO paymentResponse =
-                restTemplate.postForObject(
-                        "http://localhost:8081/payments/create-order",
-                        paymentRequest,
-                        CreateOrderResponseDTO.class);
+                restClient.post()
+                        .uri("http://localhost:8081/payments/create-order")
+                        .body(paymentRequest)
+                        .retrieve()
+                        .body(CreateOrderResponseDTO.class);
 
         return new BookingPaymentResponseDTO(
                 mapToDTO(savedBooking),

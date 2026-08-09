@@ -5,21 +5,19 @@ import org.springframework.web.bind.annotation.*;
 
 import com.travel.dto.TicketDTO;
 import com.travel.entity.Ticket;
+import com.travel.service.BookingService;
 import com.travel.service.TicketService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/tickets")
 @CrossOrigin("*")
 public class TicketController {
 
 
 private final TicketService ticketService;
-
-
-public TicketController(TicketService ticketService){
-    this.ticketService = ticketService;
-}
-
 
 
 @PostMapping("/{bookingId}")

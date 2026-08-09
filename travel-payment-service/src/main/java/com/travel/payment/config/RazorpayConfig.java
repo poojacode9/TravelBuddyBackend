@@ -11,11 +11,11 @@ import com.razorpay.RazorpayException;
 public class RazorpayConfig {
 
 
-    @Value("")
+    @Value("rzp_test_TJhTmXj5b3HFZs")
     private String keyId;
 
 
-    @Value("")
+    @Value("BvhSD8hXKBI6Mmt3CFfWf8j6")
     private String secret;
 
 
