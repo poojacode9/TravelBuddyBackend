@@ -129,7 +129,7 @@ function App() {
 
 
         <Route 
-          path="/tourhistory" 
+          path="/tour-history" 
           element={<TourHistory />} 
         />
 

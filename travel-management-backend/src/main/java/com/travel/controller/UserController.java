@@ -24,8 +24,6 @@ public class UserController {
 
     private final UserService userService;
 
-
-
     // Create User
     @PostMapping
     public ResponseEntity<UserDTO> createUser(@Valid @RequestBody UserDTO userDTO) {

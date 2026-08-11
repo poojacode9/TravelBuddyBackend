@@ -86,6 +86,22 @@ public class TicketServiceImpl implements TicketService {
 
     
     
+    @Override
+    public boolean existsByBookingId(Long bookingId) {
+
+        return ticketRepository.findByBookingId(bookingId).isPresent();
+
+    }
+
+    @Override
+    public void deleteByBookingId(Long bookingId) {
+
+        ticketRepository.findByBookingId(bookingId)
+                .ifPresent(ticketRepository::delete);
+
+    }
+    
+    
     private TicketDTO convertToDTO(Ticket ticket) {
 
         Booking booking = ticket.getBooking();

@@ -53,6 +53,12 @@ public class PaymentController {
 
         return ResponseEntity.ok(paymentService.getPaymentsByUserId(userId));
     }
+    
+    @GetMapping
+    public ResponseEntity<?> getAllPayments() {
+
+        return ResponseEntity.ok(paymentService.getAllPayments());
+    }
 
     @GetMapping("/booking/{bookingId}")
     public ResponseEntity<?> getPaymentsByBookingId(
