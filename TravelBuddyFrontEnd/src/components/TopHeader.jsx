@@ -61,11 +61,16 @@ function TopHeader() {
               </Link>
 
               {user.role === "CUSTOMER" && (
+  <>
     <Link to="/ticket">
-        Issued Ticket
+      Issued Ticket
     </Link>
-)}
 
+    <Link to="/tour-history">
+      Tour History
+    </Link>
+  </>
+)}
               <button onClick={handleLogout}>
                         Logout
               </button>

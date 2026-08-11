@@ -16,7 +16,9 @@ public interface PaymentService {
     PaymentResponseDTO getPaymentById(Long paymentId);
 
     List<PaymentResponseDTO> getPaymentsByUserId(Long userId);
-
+  
     List<PaymentResponseDTO> getPaymentsByBookingId(Long bookingId);
+    
+    List<PaymentResponseDTO> getAllPayments();
 
 }
